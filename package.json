@@ -5,10 +5,16 @@
   "main": "index.js",
   "scripts": {
     "build": "npx cap sync",
+    "build:apk": "./build-apk.sh both",
+    "build:apk:debug": "./build-apk.sh debug",
+    "build:apk:release": "./build-apk.sh release",
+    "build:quick": "./quick-build.sh",
+    "verify": "./verify-build.sh",
     "android": "npx cap run android",
     "android:open": "npx cap open android",
     "serve": "npx cap serve",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "clean": "./build-apk.sh clean",
+    "test": "./test-mqtt.sh"
   },
   "repository": {
     "type": "git",

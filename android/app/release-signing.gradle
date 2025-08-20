@@ -1,0 +1,48 @@
+// 发布版本签名配置
+// 这个文件包含发布版本的签名配置
+
+android {
+    signingConfigs {
+        release {
+            // 从环境变量或属性文件读取签名信息
+            if (project.hasProperty('CAPACITOR_RELEASE_STORE_FILE')) {
+                storeFile file(CAPACITOR_RELEASE_STORE_FILE)
+                storePassword CAPACITOR_RELEASE_STORE_PASSWORD
+                keyAlias CAPACITOR_RELEASE_KEY_ALIAS
+                keyPassword CAPACITOR_RELEASE_KEY_PASSWORD
+            } else if (file('release-key.keystore').exists()) {
+                // 使用默认的测试签名文件
+                storeFile file('release-key.keystore')
+                storePassword 'capacitor123'
+                keyAlias 'capacitor-mqtt-poc'
+                keyPassword 'capacitor123'
+            } else {
+                // 如果没有配置签名，使用调试签名
+                storeFile file('debug.keystore')
+                storePassword 'android'
+                keyAlias 'androiddebugkey'
+                keyPassword 'android'
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            
+            // APK 输出配置
+            applicationVariants.all { variant ->
+                variant.outputs.all {
+                    def appName = "capacitor-mqtt-poc"
+                    def versionName = variant.versionName
+                    def buildType = variant.buildType.name
+                    def date = new Date().format('yyyyMMdd')
+                    
+                    outputFileName = "${appName}-${buildType}-v${versionName}-${date}.apk"
+                }
+            }
+        }
+    }
+}
