@@ -1,0 +1,38 @@
+{
+  "name": "capacitor-mqtt-poc",
+  "version": "1.0.0",
+  "description": "Capacitor MQTT POC Demo",
+  "main": "index.js",
+  "scripts": {
+    "build": "npx cap sync",
+    "android": "npx cap run android",
+    "android:open": "npx cap open android",
+    "serve": "npx cap serve",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kk580kk/capacitor-mqtt-poc.git"
+  },
+  "keywords": [
+    "capacitor",
+    "mqtt",
+    "android",
+    "poc"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kk580kk/capacitor-mqtt-poc/issues"
+  },
+  "homepage": "https://github.com/kk580kk/capacitor-mqtt-poc#readme",
+  "dependencies": {
+    "@capacitor/android": "^7.4.2",
+    "@capacitor/cli": "^7.4.2",
+    "@capacitor/core": "^7.4.2",
+    "capacitor-mqtt-native-plugin": "^1.0.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacitor MQTT Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Capacitor MQTT 演示</h1>
+        
+        <!-- MQTT 连接配置 -->
+        <div class="connection-section">
+            <h2>MQTT 服务器连接</h2>
+            <div class="input-group">
+                <label for="mqtt-ip">IP 地址:</label>
+                <input type="text" id="mqtt-ip" placeholder="例如: 192.168.1.100" value="test.mosquitto.org">
+            </div>
+            <div class="input-group">
+                <label for="mqtt-port">端口:</label>
+                <input type="number" id="mqtt-port" placeholder="例如: 1883" value="1883">
+            </div>
+            <div class="input-group">
+                <label for="client-id">客户端ID:</label>
+                <input type="text" id="client-id" placeholder="例如: client123" value="">
+            </div>
+            <button id="connect-btn" class="btn primary">连接</button>
+            <button id="disconnect-btn" class="btn secondary" disabled>断开连接</button>
+            <div id="connection-status" class="status">未连接</div>
+        </div>
+
+        <!-- 主要功能区域 -->
+        <div class="main-content">
+            <!-- 左侧订阅区域 -->
+            <div class="left-panel">
+                <h3>订阅主题</h3>
+                <div class="input-group">
+                    <label for="subscribe-topic">主题:</label>
+                    <input type="text" id="subscribe-topic" placeholder="例如: test/topic" value="test/topic">
+                </div>
+                <button id="subscribe-btn" class="btn primary" disabled>订阅</button>
+                <button id="unsubscribe-btn" class="btn secondary" disabled>取消订阅</button>
+                
+                <h4>接收到的消息:</h4>
+                <div id="received-messages" class="message-area"></div>
+            </div>
+
+            <!-- 右侧发送区域 -->
+            <div class="right-panel">
+                <h3>发送消息</h3>
+                <div class="input-group">
+                    <label for="publish-topic">主题:</label>
+                    <input type="text" id="publish-topic" placeholder="例如: test/topic" value="test/topic">
+                </div>
+                <div class="input-group">
+                    <label for="message-content">消息内容:</label>
+                    <textarea id="message-content" placeholder="输入要发送的消息" rows="4"></textarea>
+                </div>
+                <button id="publish-btn" class="btn primary" disabled>发送消息</button>
+                
+                <h4>发送历史:</h4>
+                <div id="sent-messages" class="message-area"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/capacitor.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
