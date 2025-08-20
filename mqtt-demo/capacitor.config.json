@@ -1,0 +1,10 @@
+{
+  "appId": "com.example.mqttdemo",
+  "appName": "MQTT Demo",
+  "webDir": "dist",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false
+    }
+  }
+}

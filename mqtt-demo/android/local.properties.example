@@ -1,0 +1,13 @@
+# Android SDK 配置示例文件
+# 将此文件复制为 local.properties 并修改 sdk.dir 路径
+
+# Android SDK 路径 (请根据实际安装路径修改)
+# Windows 示例: sdk.dir=C:\\Users\\YourName\\AppData\\Local\\Android\\Sdk
+# macOS 示例: sdk.dir=/Users/YourName/Library/Android/sdk
+# Linux 示例: sdk.dir=/home/YourName/Android/Sdk
+sdk.dir=/path/to/your/android/sdk
+
+# 如果你使用 Android Studio，SDK 路径通常在：
+# Windows: %LOCALAPPDATA%\Android\Sdk
+# macOS: ~/Library/Android/sdk  
+# Linux: ~/Android/Sdk
